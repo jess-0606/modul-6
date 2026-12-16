@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="geofisika.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="0"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1305"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Data_Seismik" custom_title="0" dock_id="1" table="4,12:mainData_Seismik"/><dock_state state="000000ff00000000fd00000001000000020000043c000002b6fc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000011e00ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Data_Seismik" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="50"/><column index="2" value="64"/><column index="3" value="45"/><column index="4" value="44"/><column index="5" value="64"/><column index="6" value="71"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="survey" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="0" mode="1"/></sort><column_widths><column index="1" value="62"/><column index="2" value="83"/><column index="3" value="41"/><column index="4" value="50"/><column index="5" value="50"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="Data_Seismik*">CREATE TABLE Data_Seismik (
+    id_data INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_survey INTEGER,
+    titik_x REAL,
+    titik_y REAL,
+    amplitudo REAL,
+    waktu_tiba REAL,
+    FOREIGN KEY (id_survey) REFERENCES Survey(id_survey)
+);
+</sql><sql name="SQL 3*">INSERT INTO survey(nama_survey, lokasi, tanggal, metode)
+VALUES
+('Survei Seismik Dangkal A', 'Lampung Selatan',
+'2025-03-10', 'Seismik Refraksi'),
+('Survei Seismik B', 'Bandar Lampung', '2025-04-02',
+'Seismik Refleksi');</sql><sql name="SQL 4*">INSERT INTO Data_Seismik (id_survey, titik_x, titik_y,amplitudo, waktu_tiba)
+VALUES
+(1, 100.0, 200.0, 0.85, 0.42),
+(1, 110.0, 205.0, 0.78, 0.47),
+(2, 200.0, 400.0, 0.65, 0.53);
+</sql><sql name="SQL 5*">SELECT s.nama_survey, s.lokasi, d.titik_x, d.titik_y, d.amplitudo
+FROM Data_Seismik d
+JOIN survey s ON d.id_survey = s.id_survey;</sql><sql name="SQL 6*">INSERT INTO survey (nama_survey, lokasi, tanggal, metode)
+VALUES ('Survei Geolistrik C', 'Metro', '2025-05-15', 'Resistivitas');
+SELECT nama_survey, lokasi FROM survey;</sql><current_tab id="4"/></tab_sql></sqlb_project>
